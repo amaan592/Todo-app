@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch --all --prune)",
+      "Bash(ls -1d specs/*-todo-app-cli)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/create-new-feature.ps1\" -Json -Number 1 -ShortName \"todo-app-cli\" -FeatureDescription \"You are tasked with generating the Specification document for the Todo In-Memory Console App described in the Constitution.\nThis Specification must define exact system requirements, behavior, and structural design in a precise engineering format.\nSystem Objective\nA command-line Todo app that maintains tasks only in memory and supports full task lifecycle operations.\nFunctional Requirements\nThe app must implement these core features:\nAdd Task\nInputs: title, description\nDefault status: Pending\nView All Tasks\nDisplay: ID, title, description, status\nUpdate Task\nModify title and/or description\nDelete Task\nRemove task using ID\nMark Complete / Incomplete\nToggle status indicator\nNon-Functional Requirements\nMust run in any terminal environment\nClear and user-friendly command outputs\nOperations must be deterministic with accurate state updates\nTechnical Stack\nLanguage: Python 3.13+\nPackage Manager: UV\nDevelopment Tools: Claude Code + Spec-Kit Plus\nStorage: In-memory list or dictionary \\(no file/database\\)\nData Model Specification\nEach task must include the following fields:\nid: integer, unique\ntitle: string \\(required\\)\ndescription: string \\(optional\\)\nstatus: enum \\(pending | completed\\)\nCommand Design\nMust include:\nadd\nlist/view\nupdate\ndelete\ncomplete / incomplete toggle\nCommand inputs must validate missing or incorrect arguments.\nruntime constraints\nTask data resets when program ends\nNo persistent storage allowed\nOutput Format\nClear and structured display:\nCopy code\n\n[ID] Title — Status\nDescription\nTesting Requirements\nValidate add/update/delete operations\nConfirm correct status transitions\nConfirm view output formatting\nGracefully handle invalid IDs\nGoal To provide a complete and unambiguous blueprint enabling the creation of a fully functional in-memory Todo CLI application under the rules defined in the Constitution.\")",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/setup-plan.ps1\" -Json)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/update-agent-context.ps1\" -AgentType claude)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json -RequireTasks -IncludeTasks)",
+      "Bash(git rev-parse --git-dir)",
+      "Bash(python -m pytest tests/unit/test_task_service.py::TestTaskService::test_edge_case_none_title -v)",
+      "Bash(python -m pytest tests/unit/test_task_service.py -v)",
+      "Bash(python -m pytest tests/integration/test_cli.py -v)",
+      "Bash(python src/cli/main.py --help)",
+      "Bash(python demo_todo_app.py)",
+      "Bash(pip install flask)"
+    ]
+  }
+}
